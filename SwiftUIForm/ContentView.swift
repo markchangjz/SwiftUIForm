@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct ContentView: View {
+    var settingStore: SettingStore
     
     @State var restaurants = [
         Restaurant(name: "Cafe Deadend", type: "Coffee & Tea Shop", phone: "232-923423", image: "cafedeadend", priceLevel: 3),
@@ -96,7 +97,7 @@ struct ContentView: View {
                 }
             }
             .sheet(isPresented: $showSettings) {
-                SettingView()
+                SettingView(settingStore: settingStore)
             }
 
         }
@@ -124,7 +125,7 @@ struct ContentView: View {
 }
 
 #Preview {
-    ContentView()
+    ContentView(settingStore: SettingStore())
 }
 
 struct Restaurant: Identifiable {
