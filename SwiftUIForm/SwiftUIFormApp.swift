@@ -9,12 +9,12 @@ import SwiftUI
 
 @main
 struct SwiftUIFormApp: App {
-    var settingStore = SettingStore()
+    @State private var settingStore = SettingStore()
     
     var body: some Scene {
         WindowGroup {
             ContentView()
-                .environmentObject(settingStore)
+                .environment(settingStore)
         }
     }
 }

@@ -14,7 +14,7 @@ struct SettingView: View {
     @State private var selectedOrder = DisplayOrderType.alphabetical
     @State private var showCheckInOnly = false
     @State private var maxPriceLevel = 5
-    @EnvironmentObject private var settingStore: SettingStore
+    @Environment(SettingStore.self) private var settingStore
     
 //    private var displayOrders = [ "Alphabetical", "Show Favorite First", "Show Check-in First"]
     
@@ -86,5 +86,5 @@ struct SettingView: View {
 
 #Preview {
     SettingView()
-        .environmentObject(SettingStore())
+        .environment(SettingStore())
 }

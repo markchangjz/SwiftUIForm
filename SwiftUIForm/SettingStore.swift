@@ -6,8 +6,10 @@
 //
 
 import Foundation
+import Observation
 
-final class SettingStore: ObservableObject {
+@Observable
+final class SettingStore {
 
     init() {
         UserDefaults.standard.register(defaults: [
@@ -17,19 +19,19 @@ final class SettingStore: ObservableObject {
         ])
     }
 
-    @Published var showCheckInOnly: Bool = UserDefaults.standard.bool(forKey: "view.preferences.showCheckInOnly") {
+    var showCheckInOnly: Bool = UserDefaults.standard.bool(forKey: "view.preferences.showCheckInOnly") {
         didSet {
             UserDefaults.standard.set(showCheckInOnly, forKey: "view.preferences.showCheckInOnly")
         }
     }
 
-    @Published var displayOrder: DisplayOrderType = DisplayOrderType(type: UserDefaults.standard.integer(forKey: "view.preferences.displayOrder")) {
+    var displayOrder: DisplayOrderType = DisplayOrderType(type: UserDefaults.standard.integer(forKey: "view.preferences.displayOrder")) {
         didSet {
             UserDefaults.standard.set(displayOrder.rawValue, forKey: "view.preferences.displayOrder")
         }
     }
 
-    @Published var maxPriceLevel: Int = UserDefaults.standard.integer(forKey: "view.preferences.maxPriceLevel") {
+    var maxPriceLevel: Int = UserDefaults.standard.integer(forKey: "view.preferences.maxPriceLevel") {
         didSet {
             UserDefaults.standard.set(maxPriceLevel, forKey: "view.preferences.maxPriceLevel")
         }
